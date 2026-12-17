@@ -1,0 +1,85 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/fraunces";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Design tokens: white / lavender / purple (default) --------------------------------- */
+:root {
+  --page: 250 248 255;        /* #FAF8FF main background */
+  --card: 255 255 255;        /* #FFFFFF */
+  --line: 233 225 245;        /* #E9E1F5 border */
+  --ink: 37 33 58;            /* #25213A main text */
+  --muted: 129 122 145;       /* #817A91 secondary text (icons, captions) */
+  --muted-strong: 107 100 124;/* darker secondary text for small copy: 5.3:1 on white */
+  --primary: 139 92 246;      /* #8B5CF6 */
+  --deep: 109 74 203;         /* #6D4ACB */
+  --btn: 109 74 203;          /* button fill: white text reaches 6:1 */
+  --btn-hover: 93 60 183;
+  --lavender: 243 238 255;    /* #F3EEFF */
+  --soft: 237 229 255;        /* #EDE5FF */
+  --danger: 190 36 78;
+  --success: 22 128 90;
+  --warn: 161 98 7;
+  --shadow: 80 50 140;
+  --heat-0: 237 231 248;
+  --heat-1: 221 208 252;
+  --heat-2: 188 158 250;
+  --heat-3: 139 92 246;
+  --heat-4: 98 62 187;
+  color-scheme: light;
+}
+.dark {
+  --page: 21 18 34;
+  --card: 30 26 49;
+  --line: 52 45 79;
+  --ink: 237 233 250;
+  --muted: 163 155 184;
+  --muted-strong: 184 177 203;
+  --primary: 167 139 250;
+  --deep: 196 176 252;
+  --btn: 124 77 235;
+  --btn-hover: 139 92 246;
+  --lavender: 38 33 62;
+  --soft: 49 42 80;
+  --danger: 251 113 133;
+  --success: 74 222 168;
+  --warn: 251 191 36;
+  --shadow: 0 0 0;
+  --heat-0: 42 36 66;
+  --heat-1: 75 58 134;
+  --heat-2: 109 74 203;
+  --heat-3: 150 112 247;
+  --heat-4: 196 176 252;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+html { font-size: 19px; }
+
+body {
+  @apply bg-page font-sans text-ink antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+h1, h2, .font-display { font-family: "Times New Roman", Times, serif; }:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgb(var(--soft)); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted
+           transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+}
+
+/* heatmap squares */
+.heat-0 { background: rgb(var(--heat-0)); }
+.heat-1 { background: rgb(var(--heat-1)); }
+.heat-2 { background: rgb(var(--heat-2)); }
+.heat-3 { background: rgb(var(--heat-3)); }
+.heat-4 { background: rgb(var(--heat-4)); }
+.heat-skip {
+  background: repeating-linear-gradient(135deg, rgb(var(--heat-0)) 0 2px, rgb(var(--soft)) 2px 4px);
+  outline: 1px dashed rgb(var(--primary) / 0.7); outline-offset: -1px;
+}

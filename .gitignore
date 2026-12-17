@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Env / secrets
+.env
+.env.*
+!.env.example
+# Node
+node_modules/
+frontend/dist/
+# Django
+backend/staticfiles/
+*.sqlite3
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
